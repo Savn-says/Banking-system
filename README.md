@@ -47,5 +47,4 @@ Simple Flask-based banking management system with a small CLI utility.
 - `POST /api/accounts/<id>/withdraw` — withdraw
 - `POST /api/transfer` — transfer between accounts
 
-**License & Contributing**
-- Add a license and contribution guidelines as desired.
+
