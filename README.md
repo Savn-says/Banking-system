@@ -1,50 +1,95 @@
 # Banking Management System
 
-Simple Flask-based banking management system with a small CLI utility.
+A simple **Banking Management System** developed as a class project using Python, Flask, and MySQL. The application provides basic banking operations through a web-based dashboard as well as a command-line interface.
 
-**Requirements:**
-- Python 3.10+
-- MySQL server
-- Install dependencies: `pip install -r requirements.txt`
+## Features
 
-**Setup:**
-1. Copy the example environment file and update credentials:
+- **Account Management:** Create, view, update, and delete bank accounts.
+- **Deposits:** Add money to an account and maintain deposit records.
+- **Withdrawals:** Withdraw money with balance validation.
+- **Fund Transfers:** Transfer money between accounts.
+- **Transaction History:** View recorded deposits, withdrawals, and transfers.
+- **Web Dashboard:** Manage banking operations through a simple Flask-based interface.
+- **CLI Support:** Perform banking operations through a terminal menu.
 
-   cp .env.example .env
+## Tech Stack
 
-   Edit `.env` and set `DB_PASSWORD` (and other DB_* values if needed).
+| Technology | Purpose |
+|---|---|
+| Python | Backend logic |
+| Flask | Web application and REST APIs |
+| MySQL | Relational database |
+| SQL | Database operations |
+| HTML, CSS, JavaScript | Frontend dashboard |
+| python-dotenv | Environment configuration |
 
-2. Create the database and schema. Example (adjust user/host as needed):
+## Project Structure
 
-   ```bash
-   mysql -u root -p
-   CREATE DATABASE banking_system;
-   USE banking_system;
-   SOURCE schema.sql;
-   ```
+```text
+Banking-system/
+│
+├── app.py
+├── banking_service.py
+├── config.py
+├── database.py
+├── main.py
+├── schema.sql
+├── requirements.txt
+├── .env.example
+│
+└── templates/
+    └── dashboard.html
+```
 
-3. Run the app:
+## Getting Started
 
-   ```bash
-   pip install -r requirements.txt
-   python app.py
-   ```
+### 1. Clone the repository
 
-   The web UI is available at http://127.0.0.1:5000
+```bash
+git clone https://github.com/Savn-says/Banking-system.git
+cd Banking-system
+```
 
-**CLI:**
-- `python main.py` runs the command-line interface for admin actions.
+### 2. Install dependencies
 
-**Notes:**
-- The `.env` file contains sensitive credentials and is excluded from git via `.gitignore`.
-- If you need to change DB connection details, edit the `DB_*` variables in `.env`.
+```bash
+pip install -r requirements.txt
+```
 
-**API Endpoints** (basic):
-- `GET /api/accounts` — list accounts
-- `GET /api/accounts/<id>` — get account
-- `POST /api/accounts` — create account
-- `POST /api/accounts/<id>/deposit` — deposit
-- `POST /api/accounts/<id>/withdraw` — withdraw
-- `POST /api/transfer` — transfer between accounts
+### 3. Configure MySQL
 
+- Create a MySQL database.
+- Execute the SQL commands in `schema.sql`.
+- Create a `.env` file using `.env.example` as a reference.
+- Add your MySQL host, port, username, password, and database name.
 
+### 4. Run the application
+
+**Web Dashboard:**
+
+```bash
+python app.py
+```
+
+Open `http://localhost:5000` in your browser.
+
+**Command-Line Interface:**
+
+```bash
+python main.py
+```
+
+## Learning Outcomes
+
+Through this project, I gained practical exposure to:
+
+- Python application development.
+- Connecting Python applications with MySQL.
+- Writing SQL queries and working with relational databases.
+- Building basic REST APIs using Flask.
+- Implementing CRUD operations and basic banking workflows.
+- Organizing backend code into separate modules.
+
+## Disclaimer
+
+This project was developed for academic and learning purposes. It is a basic demonstration of banking operations and is not intended for real-world financial transactions.
